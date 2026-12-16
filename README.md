@@ -149,3 +149,102 @@ return name;
 }
 console.log('greetUser',greetUser('abcabc'));
 
+**Interface:**
+An interface is used to define the structure or shape of an object. It specifies which properties and methods an object should contain/accept.
+interface is primarily used to define the object structures.
+
+interface Student {
+    name: string;
+    age: number;
+    course: string;
+}
+
+const student: Student = {
+    name: "David",
+    age: 22,
+    course: "JavaScript"
+};
+
+For example, imagine we are developing an student management application.
+Every student should have a name, age, and course.
+So, we can create an interface called Student and define these three properties inside it.
+Whenever we create a student object using this interface, the object must follow the structure defined in the interface.
+If we miss a required property or provide an incorrect data type, TypeScript will show an error.
+One important feature of an interface is that we can extend one interface using another interface.
+So, interface is mainly useful for defining object structures and supporting inheritance through the extends keyword.
+
+**Type / Type alias:**
+In TypeScript, the type keyword is used to create a custom type. It allows us to define the structure of data, including properties and their data types.
+But type is more flexible because it can define objects, unions, intersections, tuples, and function types. 
+
+**Example:**
+
+type Employee = {
+    name: string;
+    age: number;
+    salary: number;
+};
+
+const employee: Employee = {
+    name: "John",
+    age: 25,
+    salary: 30000
+};
+
+For example, imagine we are developing an employee management application. Every employee has a name, age, and salary.
+Instead of defining these properties repeatedly, we can create a custom type called Employee.
+Inside that type, we define the name as a string, age as a number, and salary as a number.
+Whenever we create an employee object, we can use the Employee type. TypeScript automatically checks whether the object follows the defined structure.
+So, basically, type helps us define and reuse the structure of data.
+
+**Union Type:**
+A union type allows a variable to store more than one specified data type. We use the pipe (|) symbol to define a union.
+
+Example:
+let userId: string | number;
+userId = 101;
+userId = "USER101";
+
+Union type means combining two or more data types into a single variable.
+
+For example, imagine we have a user ID in our application.
+Sometimes the user ID may be a number, like 101, and sometimes it may be a string, like USER101.
+In this situation, instead of creating two separate variables, we can use a union type.
+We use the pipe symbol to combine string and number.
+So, the same variable can accept either a string or a number.
+But it will not accept any other data type, like boolean.
+Basically, union means OR. It allows a variable to accept one type or another type.
+
+**Intersection:**
+An intersection type combines two or more types into a single type. We use the ampersand (&) symbol to combine them.
+The resulting type must contain all the properties from the combined types.
+
+Example:
+type person={
+    name: string;
+    age:number;
+}
+type employee={
+    salary:number;
+    department:string;
+}
+
+type empDetails = person & employee;
+const Emp : empDetails ={
+    name:'abc',
+    age:20,
+    salary:10000,
+    department:'cse'
+}
+console.log('Emp',Emp);
+
+For example, imagine we have two types in an employee management application.
+The first type is Person, which contains name and age.
+The second type is Employee, which contains salary and department.
+Now, imagine we need an object that should contain all four properties.
+Instead of writing all the properties again, we can combine both types using the ampersand symbol.
+This is called an intersection type.
+Now, the EmployeeDetails type contains the properties from both Person and Employee.
+Whenever we create an object using EmployeeDetails, we must provide all four properties.
+So, basically, intersection means AND. It combines multiple types, and the resulting object must satisfy all of them.
+
